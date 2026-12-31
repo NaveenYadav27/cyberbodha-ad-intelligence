@@ -1,0 +1,25 @@
+import { Link, useLocation } from '@tanstack/react-router';
+import { BarChart3, Bell, BookOpen, ChevronDown, ChevronRight, Command, FileText, FlaskConical, GitCompareArrows, GitFork, Inbox, LayoutDashboard, Menu, Search, Settings2, Shield, ShieldCheck, Sparkles, UsersRound, X } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { Toaster } from 'sonner';
+import { useResearch } from './provider';
+import { Badge } from './common';
+const navigation = [
+  { name: 'Executive Overview', path: '/' as const, icon: LayoutDashboard },
+  { name: 'Competitor Directory', path: '/competitors' as const, icon: UsersRound },
+  { name: 'Ad Library', path: '/ads' as const, icon: BookOpen },
+  { name: 'Creative Analysis', path: '/creative-analysis' as const, icon: Sparkles },
+  { name: 'Funnel Mapper', path: '/funnel-mapper' as const, icon: GitFork },
+  { name: 'Lead Intelligence', path: '/lead-intelligence' as const, icon: BarChart3 },
+  { name: 'Comparison', path: '/comparison' as const, icon: GitCompareArrows },
+  { name: 'Research Inbox', path: '/research-inbox' as const, icon: Inbox },
+  { name: 'Reports', path: '/reports' as const, icon: FileText },
+  { name: 'Settings', path: '/settings' as const, icon: Settings2 },
+];
+export function AppShell({ children }: { children: ReactNode }) {
+  const location = useLocation(); const { data, ready, storageError } = useResearch();
+  const [mobileOpen, setMobileOpen] = useState(false); const [query, setQuery] = useState('');
+  const current = navigation.find(n => n.path === location.pathname)?.name ?? 'Research';
+  const unread = data.observations.filter(o => o.status === 'To review').length;
+  return <div className="app-shell"><a className="skip-link" href="#main-content">Skip to content</a>{mobileOpen && <button className="sidebar-scrim" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}<aside className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`}><Link to="/" className="brand" onClick={() => setMobileOpen(false)}><span className="brand-mark"><Shield size={26} strokeWidth={1.6} /><span className="brand-mark-dot" /></span><span><strong>CYBER<span>BODHA</span></strong><small>AD INTELLIGENCE</small></span></Link><button className="mobile-close icon-button" aria-label="Close menu" onClick={() => setMobileOpen(false)}><X size={18} /></button><div className="workspace-switch"><span className="workspace-avatar">CB</span><div><strong>CyberBodha</strong><small>Internal workspace</small></div><ChevronDown size={14} /></div><div className="nav-group-title">INTELLIGENCE</div><nav aria-label="Main navigation">{navigation.map((n, i) => <div key={n.path}>{i === 7 && <div className="nav-group-title second-group">WORKSPACE</div>}<Link to={n.path} onClick={() => setMobileOpen(false)} className={`nav-item ${location.pathname === n.path ? 'active' : ''}`}><n.icon size={18} /><span>{n.name}</span>{n.path === '/research-inbox' && unread > 0 && <span className="nav-count">{unread}</span>}{location.pathname === n.path && <span className="nav-active-dot" />}</Link></div>)}</nav><div className="sidebar-bottom"><div className="research-principle"><ShieldCheck size={20} /><strong>Research, responsibly.</strong><p>Public evidence. Clear assumptions.<br />No private competitor metrics.</p><Link to="/settings">Our data principles <ChevronRight size={13} /></Link></div><div className="user-block"><span className="user-avatar">CB</span><div><strong>Research workspace</strong><small>No sign-in connected</small></div><Badge tone="muted">Local</Badge></div></div></aside><div className="main-wrapper"><header className="topbar"><div className="breadcrumb"><button className="mobile-menu icon-button" aria-label="Open menu" onClick={() => setMobileOpen(true)}><Menu size={19} /></button><span className="breadcrumb-home">Workspace</span><ChevronRight size={13} /><strong>{current}</strong></div><div className="topbar-right"><form className="global-search" onSubmit={e => e.preventDefault()}><Search size={15} /><input aria-label="Search competitors" placeholder="Search intelligence..." value={query} onChange={e => setQuery(e.target.value)} /><Link to="/competitors" search={{ q: query }} aria-label="Run competitor search"><Command size={13} /><span>K</span></Link></form><span className="internal-badge"><span className="status-dot" />Internal tool</span><Link to="/research-inbox" className="notification-button" aria-label="Open research notifications"><Bell size={18} />{unread > 0 && <span />}</Link><span className="topbar-avatar">CB</span></div></header><main id="main-content" className="main-content">{storageError && <div role="alert" className="notice notice-warning">{storageError}</div>}{children}<footer className="page-footer"><span><ShieldCheck size={13} />Built for intelligence. Not assumptions disguised as facts.</span><span data-testid="persistence-status">{ready ? storageError ? 'Session only · not saved' : 'Saved in this browser only' : 'Loading browser workspace…'}<span className="footer-dot" />CyberBodha © 2026</span></footer></main></div><Toaster theme="dark" position="bottom-right" richColors /></div>;
+}

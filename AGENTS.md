@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Use TanStack file routes for each research screen and a shared dashboard shell; this keeps navigation independently addressable.
+- Keep local persistence and seed data in src/lib/research-store.ts, exposed through a shared provider; the frontend-only MVP can later migrate to Lovable Cloud without scattering storage calls.
+- Keep lead modelling in a pure tested function and never derive competitor actual leads; estimates require explicit ordered percentage assumptions.
