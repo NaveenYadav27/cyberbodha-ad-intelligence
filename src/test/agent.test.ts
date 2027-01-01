@@ -7,7 +7,7 @@ import { createSeedState, stateSchema } from "@/lib/research-store";
 import { prepare } from "@/lib/campaigns";
 import { readFeed } from "@/lib/agent-feed";
 import { inspectHTML, reviewPage } from "@/lib/agent-page.server";
-import { recommend } from "@/lib/agent-gateway.server";
+import { ollama } from "@/lib/agent-gateway.server";
 
 const rows = feedSchema.parse(JSON.parse(feed));
 const one = rows[0]!;
@@ -175,13 +175,19 @@ describe("Source and schedule integrity", () => {
   it("constrains gateway responses and ignores unsupported performance fields", async () => {
     const result = { angle: "proof", test: "callback", audience: "practitioners" };
     const mock = (value: unknown) => async () =>
-      Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] });
-    await expect(recommend("{}", "fixture", "fixture", mock(result))).resolves.toEqual(result);
+      Response.json({ message: { content: JSON.stringify(value) } });
     await expect(
-      recommend("{}", "fixture", "fixture", mock({ ...result, revenue: 100 })),
+      ollama("fixture", "http://localhost:11434", mock(result)).select("{}"),
+    ).resolves.toEqual(result);
+    await expect(
+      ollama("fixture", "http://localhost:11434", mock({ ...result, revenue: 100 })).select("{}"),
     ).rejects.toThrow();
     await expect(
-      recommend("{}", "fixture", "fixture", async () => new Response("", { status: 403 })),
+      ollama(
+        "fixture",
+        "http://localhost:11434",
+        async () => new Response("", { status: 403 }),
+      ).select("{}"),
     ).rejects.toThrow();
   });
 });

@@ -1,0 +1,54 @@
+.session {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #091320;
+  color: #deecff;
+}
+.session form,
+.team-controls {
+  display: grid;
+  gap: 16px;
+  background: #101e31;
+  padding: 26px;
+  border: 1px solid #264058;
+  border-radius: 18px;
+}
+.session form {
+  width: min(94vw, 420px);
+}
+.session h1 {
+  font-size: 28px;
+  font-weight: 600;
+}
+.session small {
+  color: #53dfeb;
+  letter-spacing: 0.12em;
+}
+.session input,
+.team-controls input,
+.team-controls select {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  border: 1px solid #365374;
+  background: #091320;
+  border-radius: 8px;
+  padding: 10px;
+  color: #eff9ff;
+}
+.session button,
+.team-controls button {
+  cursor: pointer;
+  color: #092438;
+  background: #61dfec;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 600;
+}
+.team-controls {
+  margin: 12px 0;
+}
+.team-controls summary {
+  cursor: pointer;
+}

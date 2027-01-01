@@ -218,7 +218,7 @@ export function rank(data: ResearchState) {
     };
     const recommendation = {
       selectedAt: review?.at ?? null,
-      basis: review ? "Lovable AI selection" : "Rule-based hypothesis",
+      basis: review ? "AI selection" : "Rule-based hypothesis",
       appeal: offerEvidence.join(" · ") || "Offer appeal unknown",
       audience: choice.audience,
       strategy: cta ? cta + " → " + (destinations.join(", ") || "destination unknown") : "Unknown",

@@ -65,9 +65,9 @@ export function Discovery() {
       setError(e instanceof Error ? e.message : "Check input");
     }
   }
-  function commit() {
-    if (!preview || !update(() => preview.next)) return;
-    toast.success(preview.accepted.length + " observations saved locally");
+  async function commit() {
+    if (!preview || !await update(() => preview.next)) return;
+    toast.success(preview.accepted.length + " observations saved to the team workspace");
     setDraft(blankCapture());
     setBulk("");
     setKeyword("");

@@ -1,16 +1,18 @@
-import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { z } from "zod";
-import { recommend } from "./agent-gateway.server";
-
-export const selectExperiment = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .validator(z.string().min(1).max(2000))
-  .handler(async ({ data, context }) => {
-    const key = process.env["LOVABLE_API_KEY"];
-    const model = process.env["RESEARCH_MODEL"];
-    const allowed = process.env["RESEARCH_USER_IDS"]?.split(",").map((s) => s.trim());
-    if (!key || !model || !allowed?.includes(context.userId))
-      throw Error("Research AI unavailable");
-    return recommend(data, key, model);
-  });
+import { api } from "../components/intelligence/provider";
+export async function selectExperiment(key: string, context: string) {
+  await api("ai", "POST", { key, context });
+  location.reload();
+}
+export async function submitResearch() {
+  const { id } = await api("jobs", "POST");
+  for (let i = 0; i < 60; i++) {
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    const { state } = await api("jobs/" + id);
+    if (state === "done") {
+      location.reload();
+      return;
+    }
+    if (state === "failed") throw Error("Research failed");
+  }
+  throw Error("Research pending");
+}

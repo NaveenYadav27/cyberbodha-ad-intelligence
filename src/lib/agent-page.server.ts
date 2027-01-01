@@ -39,7 +39,7 @@ export function inspectHTML(html: string, base: string) {
 export async function reviewPage(
   url: string,
   approved: Set<string>,
-  request: typeof fetch = fetch,
+  request: typeof fetch,
 ) {
   const page = new URL(url);
   if (

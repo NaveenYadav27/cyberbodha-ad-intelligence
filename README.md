@@ -1,5 +1,8 @@
 # CyberBodha Ad Intelligence
 
+See [PHASE4.md](PHASE4.md) for independent setup, operations, testing and recovery. Use the root Compose stack. Earlier reports describe previous revisions.
+
+## Original product brief
 Build a new standalone internal web application named “CyberBodha Ad Intelligence” for competitor marketing research of cybersecurity training institutes in India. This is an internal research tool, not an ad-buying tool. Use a premium dark enterprise dashboard with CyberBodha branding, clean cyan/blue accents, responsive desktop-first layout.
 
 Core objective: let an admin track publicly observable Instagram/Facebook competitor ads and manually supplied competitor evidence, analyse creative and funnel approaches, and estimate lead volumes transparently without presenting estimates as facts.
@@ -18,27 +21,6 @@ Create these sections and functional screens:
 9. Reports: export a competitor brief (print-friendly) with evidence, creative breakdown, funnel map, assumptions and recommendations.
 10. Settings: team roles (admin/analyst/viewer), data provenance labels, retention and export controls.
 
-Data model: competitors, ads, creative_assets, observations, funnel_steps, estimate_scenarios, evidence_sources, tags, notes. Use Lovable Cloud database if available; otherwise build a fully functional local demo with clear persistence status. Include CRUD, search, filters, seed records, responsive charts and empty states. Use realistic but explicitly fictional sample data for other competitors; mark every sample clearly. Add a dedicated “Data integrity” legend: Observed, User supplied, Estimated, Unknown.
+Data model: competitors, ads, creative_assets, observations, funnel_steps, estimate_scenarios, evidence_sources, tags, notes. Use the shared PostgreSQL provider and private evidence storage. Include CRUD, search, filters, seed records, responsive charts and empty states. Use realistic but explicitly fictional sample data for other competitors; mark every sample clearly. Add a dedicated “Data integrity” legend: Observed, User supplied, Estimated, Unknown.
 
 Do not connect Meta APIs or request credentials as part of this initial build. Do not launch ads or send messages. Prioritise a working MVP with clean UX, useful sample dashboard, competitor and ad management, editable assumptions, and exportable report.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/4182e558-4f6f-48be-a038-04aaae340b30).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```

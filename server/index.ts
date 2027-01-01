@@ -1,0 +1,14 @@
+import { serve } from "@hono/node-server";
+import { serveStatic } from "@hono/node-server/serve-static";
+import { Hono } from "hono";
+import { api } from "./api";
+import { initBucket } from "./storage";
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+await initBucket();
+const app = new Hono();
+app.route("/api", api);
+app.use("*", serveStatic({ root: "./dist/client" }));
+const entry = (await import(pathToFileURL(resolve("dist/server/server.js")).href)).default;
+app.all("*", (c) => entry.fetch(c.req.raw));
+serve({ fetch: app.fetch, port: 3000, hostname: "0.0.0.0" });

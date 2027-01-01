@@ -5,8 +5,8 @@ import { useResearch } from "./provider";
 import { Button, ExternalSource, Field, Notice, PageHeading, Panel } from "./common";
 import { extract, model, rank, run } from "@/lib/agent";
 import { type Agent, initialAgent, scenario, weightsSchema, pageSchema } from "@/lib/agent-schema";
-import { discover, integration } from "@/lib/agent-feed";
-import { selectExperiment } from "@/lib/agent-ai";
+
+import { submitResearch, selectExperiment } from "@/lib/agent-ai";
 import { downloadText } from "@/lib/research-store";
 import { searchLinks } from "@/lib/campaign-source";
 import "./discovery.css";
@@ -14,7 +14,7 @@ import "./opportunity-agent.css";
 
 const now = () => new Date().toISOString();
 type Result = ReturnType<typeof rank>[number];
-type Save = (change: (agent: Agent) => Agent) => boolean;
+type Save = (change: (agent: Agent) => Agent) => Promise<boolean>;
 const labels = {
   price: "Selling price ₹",
   margin: "Gross margin %",
@@ -35,14 +35,10 @@ function Opportunity({ item, save }: { item: Result; save: Save }) {
   async function ask() {
     setBusy(true);
     try {
-      const choice = await selectExperiment({ data: item.context });
-      save((a) => ({
-        ...a,
-        reviews: [...a.reviews, { key, at: now(), context: item.context, choice }],
-      }));
+      await selectExperiment(key, item.context);
     } catch {
       toast.error(
-        "AI unavailable. Requires an approved signed-in researcher and configured Lovable gateway.",
+        "AI unavailable. Requires an approved signed-in researcher and configured AI provider.",
       );
     } finally {
       setBusy(false);
@@ -126,7 +122,7 @@ function Opportunity({ item, save }: { item: Result; save: Save }) {
           </p>
         )}
         <Button
-          onClick={() => {
+          onClick={async () => {
             const page = pageSchema.safeParse({
               url,
               text,
@@ -137,7 +133,10 @@ function Opportunity({ item, save }: { item: Result; save: Save }) {
                 "Enter a public HTTP(S) URL and 1–16,000 characters of visible evidence.",
               );
             if (
-              save((a) => ({ ...a, pages: [...a.pages, { key, page: page.data, savedAt: now() }] }))
+              await save((a) => ({
+                ...a,
+                pages: [...a.pages, { key, page: page.data, savedAt: now() }],
+              }))
             )
               setText("");
           }}
@@ -195,16 +194,16 @@ function Opportunity({ item, save }: { item: Result; save: Save }) {
         )}
         <Button
           disabled={!parsed.success || !title.trim() || title.length > 80}
-          onClick={() => {
+          onClick={async () => {
             if (
               parsed.success &&
-              save((a) => ({
+              (await save((a) => ({
                 ...a,
                 models: [
                   ...a.models,
                   { key, name: title.trim(), inputs: parsed.data, savedAt: now() },
                 ],
-              }))
+              })))
             ) {
               setTitle("");
               setInputs({});
@@ -232,7 +231,8 @@ function Opportunity({ item, save }: { item: Result; save: Save }) {
           {busy ? "Reviewing…" : "Request AI selection"}
         </Button>
         <p>
-          Shares course, CTA, extracted cues, channel types and variation count with Lovable AI.
+          Shares course, CTA, extracted cues, channel types and variation count with the configured
+          AI service.
         </p>
       </details>
     </article>
@@ -257,13 +257,9 @@ function AgentBody() {
   async function research() {
     setBusy(true);
     try {
-      const feed = await discover();
-      if (save((a) => run({ ...data, agent: a }, feed, now())))
-        toast.success("Research queue and daily report updated.");
+      await submitResearch();
     } catch {
-      toast.error(
-        "Research could not refresh. Check feed availability and validation. Previous evidence retained.",
-      );
+      toast.error("Research pending or failed. Reload later or check the worker job log.");
     } finally {
       setBusy(false);
     }
@@ -280,15 +276,13 @@ function AgentBody() {
         </Button>
       </PageHeading>
       <Notice>
-        {integration
-          ? "Public snapshot and configured research feed"
-          : "Bundled India snapshot only. No live feed configured."}{" "}
+        The independent worker checks the bundled snapshot and any administrator-configured feed.
         Library searches open externally. Rechecking saved evidence never extends the observation
         period. Unknowns add no points. Longevity alone cannot establish profitability.
       </Notice>
       <Panel
         title="Research plan"
-        subtitle="Daily runs check on app open and every 15 minutes while open. One report per UTC date, latest seven dates retained."
+        subtitle="The worker checks daily scheduling in UTC, even with the browser closed. One report per UTC date, latest seven dates retained."
       >
         <div className="panel-padding">
           <div className="discovery-actions">
@@ -324,7 +318,7 @@ function AgentBody() {
               ))}
             </div>
             <Button
-              onClick={() => {
+              onClick={async () => {
                 const words = [
                   ...new Set(
                     keywords
@@ -342,7 +336,7 @@ function AgentBody() {
                   return void toast.error(
                     "Use whole weights totalling 100 and 1–40 keywords of up to 80 characters.",
                   );
-                if (save((a) => ({ ...a, keywords: words, weights })))
+                if (await save((a) => ({ ...a, keywords: words, weights })))
                   toast.success("Plan saved. Run research to refresh tasks and report.");
               }}
             >
@@ -361,8 +355,8 @@ function AgentBody() {
               .sort((a, b) => a.priority.localeCompare(b.priority))
               .map((t) => {
                 const links = searchLinks(t.keyword, "", domain);
-                const patch = (values: Partial<typeof t>) =>
-                  save((a) => ({
+                const patch = async (values: Partial<typeof t>) =>
+                  await save((a) => ({
                     ...a,
                     tasks: a.tasks.map((row) => (row.id === t.id ? { ...row, ...values } : row)),
                   }));

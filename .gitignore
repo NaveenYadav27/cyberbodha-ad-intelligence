@@ -32,3 +32,8 @@ dist-ssr
 *.sw?
 
 .research-output/
+
+.env
+.env.*
+!.env.example
+backups/

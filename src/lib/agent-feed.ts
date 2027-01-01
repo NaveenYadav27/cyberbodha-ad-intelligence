@@ -1,5 +1,5 @@
 import { feedSchema } from "./agent-schema";
-export async function readFeed(url: string, request: typeof fetch = fetch) {
+export async function readFeed(url: string, request: typeof fetch) {
   if (
     url !== "/india-agent.json" &&
     (!url.startsWith("https://") || new URL(url).username || new URL(url).password)
@@ -17,9 +17,4 @@ export async function readFeed(url: string, request: typeof fetch = fetch) {
   const raw = await res.text();
   if (raw.length > 500000) throw Error("Feed too large");
   return feedSchema.parse(JSON.parse(raw));
-}
-export const integration = import.meta.env?.["VITE_RESEARCH_PUBLIC_FEED"] as string | undefined;
-export async function discover() {
-  const local = await readFeed("/india-agent.json");
-  return integration ? [...local, ...(await readFeed(integration))] : local;
 }
