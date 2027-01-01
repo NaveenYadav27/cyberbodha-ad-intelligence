@@ -1,3 +1,4 @@
+import { captureSchema } from './campaign-source';
 import { z } from 'zod';
 
 export const integrityLabels = ['Observed', 'User supplied', 'Estimated', 'Unknown'] as const;
@@ -7,11 +8,11 @@ export const competitorSchema = z.object({
   id: z.string(), name: z.string(), handle: z.string(), website: z.string(), location: z.string(), courses: z.string(), contact: z.string(), notes: z.string(), verification: z.string(), sourceUrl: z.string(), provenance: source, sample: z.boolean(), fee: z.string(), duration: z.string(), proof: z.string(),
 });
 export type Competitor = z.infer<typeof competitorSchema>;
-export const adSchema = z.object({
+export const adSchema = z.object({ captures: z.array(captureSchema).optional(),
   id: z.string(), competitorId: z.string(), url: z.string(), platform: z.string(), firstSeen: z.string(), lastSeen: z.string(), status: z.string(), format: z.string(), headline: z.string(), primaryText: z.string(), offer: z.string(), cta: z.string(), landingPage: z.string(), whatsapp: z.string(), geography: z.string(), course: z.string(), price: z.string(), duration: z.string(), claims: z.string(), evidence: z.string(), provenance: source, sample: z.boolean(), hook: z.string(), audience: z.string(), painPoint: z.string(), proof: z.string(), rationale: z.string(), spend: z.string(), spendSource: z.string(),
 });
 export type Ad = z.infer<typeof adSchema>;
-export const scenarioSchema = z.object({ id: z.string(), competitorId: z.string(), name: z.string(), impressions: z.number().nullable(), ctrLow: z.number().nullable(), ctrBase: z.number().nullable(), ctrHigh: z.number().nullable(), conversionLow: z.number().nullable(), conversionBase: z.number().nullable(), conversionHigh: z.number().nullable(), confidence: z.string(), methodology: z.string(), updatedAt: z.string(), sample: z.boolean() });
+export const scenarioSchema = z.object({ campaignAdId: z.string().optional(), id: z.string(), competitorId: z.string(), name: z.string(), impressions: z.number().nullable(), ctrLow: z.number().nullable(), ctrBase: z.number().nullable(), ctrHigh: z.number().nullable(), conversionLow: z.number().nullable(), conversionBase: z.number().nullable(), conversionHigh: z.number().nullable(), confidence: z.string(), methodology: z.string(), updatedAt: z.string(), sample: z.boolean() });
 export type Scenario = z.infer<typeof scenarioSchema>;
 const observationSchema = z.object({ id: z.string(), competitorId: z.string(), url: z.string(), text: z.string(), tags: z.string(), status: z.string(), date: z.string(), provenance: source, sample: z.boolean() });
 export type Observation = z.infer<typeof observationSchema>;
