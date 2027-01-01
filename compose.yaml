@@ -1,0 +1,108 @@
+name: cyberbodha
+x-runtime: &runtime
+  image: cyberbodha:local
+  build: .
+  restart: unless-stopped
+  init: true
+  security_opt: ["no-new-privileges:true"]
+x-db: &db
+  DATABASE_URL: postgres://research:${DB_PASSWORD:?run node ops/setup.mjs}@db:5432/research
+x-model: &model
+  AI_PROVIDER: ollama
+  OLLAMA_URL: http://ollama:11434
+  AI_MODEL: ${AI_MODEL:-qwen2.5:1.5b}
+x-s3: &s3
+  S3_ENDPOINT: http://objects:9000
+  S3_USER: cyberbodha
+  S3_PASSWORD: ${S3_PASSWORD:?required}
+  S3_BUCKET: evidence
+services:
+  db:
+    image: postgres:17-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: research
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?required}
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres -d research"]
+      interval: 4s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    restart: unless-stopped
+    command: ["redis-server","--appendonly","yes","--maxmemory-policy","noeviction"]
+    volumes: ["redis:/data"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  storage-init:
+    image: node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+    user: root
+    command: ["chown","10001:10001","/data"]
+    volumes: ["objects:/data"]
+  objects:
+    image: rustfs/rustfs@sha256:2b7ab5b97481d4670de29826b09999ec809ad94e1825cec39642023477742620
+    depends_on:
+      storage-init: {condition: service_completed_successfully}
+    restart: unless-stopped
+    command: ["/data"]
+    environment:
+      RUSTFS_ACCESS_KEY: cyberbodha
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ENABLE: "false"
+      RUSTFS_SECRET_KEY: ${S3_PASSWORD}
+    volumes: ["objects:/data"]
+  ollama:
+    image: ollama/ollama@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5
+    restart: unless-stopped
+    volumes: ["models:/root/.ollama"]
+  migrate:
+    <<: *runtime
+    restart: "no"
+    environment:
+      DATABASE_URL: postgres://postgres:${PG_PASSWORD}@db:5432/research
+      DB_PASSWORD: ${DB_PASSWORD}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?required}
+    command: ["node","--import","tsx","scripts/migrate.ts"]
+    depends_on:
+      db: {condition: service_healthy}
+  archive:
+    image: cyberbodha:local
+    profiles: ["maintenance"]
+    user: root
+    volumes: ["objects:/store"]
+  web:
+    <<: *runtime
+    environment:
+      <<: [*db,*s3,*model]
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      objects: {condition: service_started}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+  worker:
+    <<: *runtime
+    environment:
+      <<: [*db,*model]
+      REDIS_HOST: redis
+      RESEARCH_PUBLIC_FEED: ${RESEARCH_PUBLIC_FEED:-}
+      RESEARCH_APPROVED_PAGES: ${RESEARCH_APPROVED_PAGES:-}
+      RESEARCH_ENABLE_AI: ${RESEARCH_ENABLE_AI:-false}
+    command: ["node","--import","tsx","server/worker.ts"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+volumes:
+  postgres:
+  redis:
+  objects:
+  models:

@@ -1,0 +1,59 @@
+[
+  {
+    "ad": {
+      "advertiser": "Azpirantz Technologies LLP",
+      "source": "Google",
+      "country": "IN",
+      "observedAt": "2027-01-01",
+      "notes": "Shown in India. Last shown 2026-12-31 per Google. Research grouping only.",
+      "campaign": "InfosecTrain · CEH v13",
+      "course": "CEH",
+      "libraryId": "CR11881478273592459265",
+      "creative": "CEH v13 AI certification banner with red enrolment artwork",
+      "cta": "Contact Us",
+      "copy": "Become a Certified Ethical Hacker with AI Security Skills",
+      "url": "https://adstransparency.google.com/advertiser/AR09274789323738185729/creative/CR11881478273592459265?region=IN"
+    },
+    "recordedAt": "2027-01-01T08:19:37Z",
+    "page": {
+      "url": "https://www.infosectrain.com/courses/certified-ethical-hacker-ceh-training",
+      "text": "40-hour live instructor-led training. Guided labs. Training schedule. EC-Council certified program. CPE credits.",
+      "relation": "Related course"
+    }
+  },
+  {
+    "ad": {
+      "advertiser": "Azpirantz Technologies LLP",
+      "source": "Google",
+      "country": "IN",
+      "observedAt": "2027-01-01",
+      "notes": "Shown in India. Last shown 2026-12-31 per Google. Research grouping only.",
+      "campaign": "InfosecTrain · CEH v13",
+      "course": "CEH",
+      "libraryId": "CR11881478273592459265",
+      "creative": "CEH v13 AI certification banner with red enrolment artwork",
+      "cta": "Contact Us",
+      "copy": "40-Hour LIVE Instructor-led Training",
+      "url": "https://adstransparency.google.com/advertiser/AR09274789323738185729/creative/CR11881478273592459265?region=IN"
+    },
+    "claim": "The advertiser claims 98% exam success. No independent verification or cohort definition.",
+    "recordedAt": "2027-01-01T08:19:37Z"
+  },
+  {
+    "ad": {
+      "advertiser": "Azpirantz Technologies LLP",
+      "source": "Google",
+      "country": "IN",
+      "observedAt": "2027-01-01",
+      "notes": "Shown in India. Last shown 2026-12-31 per Google. Research grouping only.",
+      "campaign": "InfosecTrain · CISSP",
+      "course": "CISSP",
+      "libraryId": "CR06006640036949262337",
+      "creative": "CISSP text creative promoting exam preparation",
+      "cta": "Enroll Now",
+      "copy": "CISSP Certification Exam Prep - Enroll Now for UpTo 30% Off",
+      "url": "https://adstransparency.google.com/advertiser/AR09274789323738185729/creative/CR06006640036949262337?region=IN"
+    },
+    "recordedAt": "2027-01-01T08:19:37Z"
+  }
+]

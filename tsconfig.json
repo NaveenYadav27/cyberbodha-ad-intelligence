@@ -1,11 +1,14 @@
 {
   "include": [
     "src/**/*.ts",
+    "scripts/**/*.ts",
+    "server/**/*.ts",
     "src/**/*.tsx",
     "vite.config.ts",
     "vitest.config.ts",
     "eslint.config.js"
   ],
+  "exclude": ["src/integrations/supabase"],
   "compilerOptions": {
     "target": "ES2022",
     "jsx": "react-jsx",

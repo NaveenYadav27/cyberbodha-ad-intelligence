@@ -1,0 +1,35 @@
+.opportunity .agent-score {
+  font-size: 2rem;
+  color: #4fdad7;
+  font-weight: 700;
+}
+.opportunity .agent-score small {
+  font-size: 1rem;
+  color: #9cabbf;
+}
+.opportunity .discovery-results {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr));
+}
+.opportunity .field,
+.opportunity article section {
+  margin: 14px 0;
+}
+.opportunity article section {
+  padding: 12px;
+  background: #101e31;
+  border-radius: 10px;
+}
+.opportunity summary {
+  font-weight: 600;
+  line-height: 1.6;
+}
+.opportunity summary:focus-visible {
+  outline: 2px solid #4fdad7;
+}
+.opportunity details details {
+  margin-left: 10px;
+}
+.opportunity article h3 {
+  font-size: 19px;
+  line-height: 1.35;
+}

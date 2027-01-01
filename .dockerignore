@@ -1,0 +1,14 @@
+.git
+.env*
+node_modules
+dist
+.output
+.research-output
+backups
+.tanstack
+.wrangler
+.lovable
+supabase
+drizzle
+src/integrations/supabase
+*.log
