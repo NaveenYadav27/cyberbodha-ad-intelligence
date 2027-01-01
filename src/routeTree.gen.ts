@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdsRouteImport } from './routes/ads'
+import { Route as ComparisonRouteImport } from './routes/comparison'
+import { Route as CompetitorsRouteImport } from './routes/competitors'
+import { Route as CreativeAnalysisRouteImport } from './routes/creative-analysis'
+import { Route as FunnelMapperRouteImport } from './routes/funnel-mapper'
+import { Route as LeadIntelligenceRouteImport } from './routes/lead-intelligence'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as ResearchInboxRouteImport } from './routes/research-inbox'
+import { Route as SettingsRouteImport } from './routes/settings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdsRoute = AdsRouteImport.update({
+  id: '/ads',
+  path: '/ads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComparisonRoute = ComparisonRouteImport.update({
+  id: '/comparison',
+  path: '/comparison',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompetitorsRoute = CompetitorsRouteImport.update({
+  id: '/competitors',
+  path: '/competitors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreativeAnalysisRoute = CreativeAnalysisRouteImport.update({
+  id: '/creative-analysis',
+  path: '/creative-analysis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FunnelMapperRoute = FunnelMapperRouteImport.update({
+  id: '/funnel-mapper',
+  path: '/funnel-mapper',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeadIntelligenceRoute = LeadIntelligenceRouteImport.update({
+  id: '/lead-intelligence',
+  path: '/lead-intelligence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResearchInboxRoute = ResearchInboxRouteImport.update({
+  id: '/research-inbox',
+  path: '/research-inbox',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ads': typeof AdsRoute
+  '/comparison': typeof ComparisonRoute
+  '/competitors': typeof CompetitorsRoute
+  '/creative-analysis': typeof CreativeAnalysisRoute
+  '/funnel-mapper': typeof FunnelMapperRoute
+  '/lead-intelligence': typeof LeadIntelligenceRoute
+  '/reports': typeof ReportsRoute
+  '/research-inbox': typeof ResearchInboxRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ads': typeof AdsRoute
+  '/comparison': typeof ComparisonRoute
+  '/competitors': typeof CompetitorsRoute
+  '/creative-analysis': typeof CreativeAnalysisRoute
+  '/funnel-mapper': typeof FunnelMapperRoute
+  '/lead-intelligence': typeof LeadIntelligenceRoute
+  '/reports': typeof ReportsRoute
+  '/research-inbox': typeof ResearchInboxRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ads': typeof AdsRoute
+  '/comparison': typeof ComparisonRoute
+  '/competitors': typeof CompetitorsRoute
+  '/creative-analysis': typeof CreativeAnalysisRoute
+  '/funnel-mapper': typeof FunnelMapperRoute
+  '/lead-intelligence': typeof LeadIntelligenceRoute
+  '/reports': typeof ReportsRoute
+  '/research-inbox': typeof ResearchInboxRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/ads'
+    | '/comparison'
+    | '/competitors'
+    | '/creative-analysis'
+    | '/funnel-mapper'
+    | '/lead-intelligence'
+    | '/reports'
+    | '/research-inbox'
+    | '/settings'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/ads'
+    | '/comparison'
+    | '/competitors'
+    | '/creative-analysis'
+    | '/funnel-mapper'
+    | '/lead-intelligence'
+    | '/reports'
+    | '/research-inbox'
+    | '/settings'
+  id:
+    | '__root__'
+    | '/'
+    | '/ads'
+    | '/comparison'
+    | '/competitors'
+    | '/creative-analysis'
+    | '/funnel-mapper'
+    | '/lead-intelligence'
+    | '/reports'
+    | '/research-inbox'
+    | '/settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdsRoute: typeof AdsRoute
+  ComparisonRoute: typeof ComparisonRoute
+  CompetitorsRoute: typeof CompetitorsRoute
+  CreativeAnalysisRoute: typeof CreativeAnalysisRoute
+  FunnelMapperRoute: typeof FunnelMapperRoute
+  LeadIntelligenceRoute: typeof LeadIntelligenceRoute
+  ReportsRoute: typeof ReportsRoute
+  ResearchInboxRoute: typeof ResearchInboxRoute
+  SettingsRoute: typeof SettingsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ads': {
+      id: '/ads'
+      path: '/ads'
+      fullPath: '/ads'
+      preLoaderRoute: typeof AdsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comparison': {
+      id: '/comparison'
+      path: '/comparison'
+      fullPath: '/comparison'
+      preLoaderRoute: typeof ComparisonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/competitors': {
+      id: '/competitors'
+      path: '/competitors'
+      fullPath: '/competitors'
+      preLoaderRoute: typeof CompetitorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/creative-analysis': {
+      id: '/creative-analysis'
+      path: '/creative-analysis'
+      fullPath: '/creative-analysis'
+      preLoaderRoute: typeof CreativeAnalysisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/funnel-mapper': {
+      id: '/funnel-mapper'
+      path: '/funnel-mapper'
+      fullPath: '/funnel-mapper'
+      preLoaderRoute: typeof FunnelMapperRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lead-intelligence': {
+      id: '/lead-intelligence'
+      path: '/lead-intelligence'
+      fullPath: '/lead-intelligence'
+      preLoaderRoute: typeof LeadIntelligenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/research-inbox': {
+      id: '/research-inbox'
+      path: '/research-inbox'
+      fullPath: '/research-inbox'
+      preLoaderRoute: typeof ResearchInboxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdsRoute: AdsRoute,
+  ComparisonRoute: ComparisonRoute,
+  CompetitorsRoute: CompetitorsRoute,
+  CreativeAnalysisRoute: CreativeAnalysisRoute,
+  FunnelMapperRoute: FunnelMapperRoute,
+  LeadIntelligenceRoute: LeadIntelligenceRoute,
+  ReportsRoute: ReportsRoute,
+  ResearchInboxRoute: ResearchInboxRoute,
+  SettingsRoute: SettingsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

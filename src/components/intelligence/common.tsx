@@ -1,11 +1,14 @@
-import { useNavigate, useSearch } from '@tanstack/react-router';
 import { ArrowUpRight, ExternalLink, Info, Plus, Search, ShieldCheck } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 import type { z } from 'zod';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { safeUrl, searchSchema, type Provenance } from '@/lib/research-store';
-export function useFilters() { const search = useSearch({ strict: false }); const navigate = useNavigate(); const setFilters = (patch: Partial<z.infer<typeof searchSchema>>) => { void navigate({ to: '.', search: { ...search, ...patch } }); }; return { search, setFilters }; }
+export type ResearchSearch = z.infer<typeof searchSchema>;
+type FilterState = { search: ResearchSearch; setFilters: (patch: Partial<ResearchSearch>) => void };
+const FilterContext = createContext<FilterState | null>(null);
+export function FilterStateProvider({ value, children }: { value: FilterState; children: ReactNode }) { return <FilterContext.Provider value={value}>{children}</FilterContext.Provider>; }
+export function useFilters() { const value = useContext(FilterContext); if (!value) throw new Error('FilterStateProvider is required'); return value; }
 export function Button({ children, onClick, variant = 'secondary', type = 'button', disabled = false, className = '' }: { children: ReactNode; onClick?: () => void; variant?: 'primary' | 'secondary' | 'ghost' | 'danger'; type?: 'submit' | 'button'; disabled?: boolean; className?: string }) { return <button type={type} onClick={onClick} disabled={disabled} className={`btn btn-${variant} ${className}`}>{children}</button>; }
 export function PageHeading({ eyebrow = 'RESEARCH WORKSPACE', title, description, children }: { eyebrow?: string; title: string; description: string; children?: ReactNode }) { return <div className="page-heading"><div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div><div className="heading-actions">{children}</div></div>; }
 export function Panel({ title, subtitle, action, children, className = '' }: { title?: string; subtitle?: string; action?: ReactNode; children: ReactNode; className?: string }) { return <section className={`panel ${className}`}>{title && <div className="panel-head"><div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>{action}</div>}{children}</section>; }
