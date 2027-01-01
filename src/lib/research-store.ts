@@ -1,3 +1,4 @@
+import { agentSchema } from './agent-schema';
 import { captureSchema } from './campaign-source';
 import { z } from 'zod';
 
@@ -20,7 +21,7 @@ const funnelSchema = z.object({ id: z.string(), competitorId: z.string(), title:
 export type FunnelStep = z.infer<typeof funnelSchema>;
 const evidenceSchema = z.object({ id: z.string(), competitorId: z.string(), title: z.string(), url: z.string(), notes: z.string(), provenance: source, sample: z.boolean() });
 const noteSchema = z.object({ id: z.string(), competitorId: z.string(), text: z.string() });
-export const stateSchema = z.object({ origins: z.array(z.object({collection:z.string(), id:z.string(), source:z.string(), provenance:source, capturedAt:z.string(), existing:z.boolean()})).optional(), version: z.literal(1), competitors: z.array(competitorSchema), ads: z.array(adSchema), scenarios: z.array(scenarioSchema), observations: z.array(observationSchema), funnelSteps: z.array(funnelSchema), evidenceSources: z.array(evidenceSchema), notes: z.array(noteSchema), tags: z.array(z.string()), settings: z.object({ role: z.string(), retentionDays: z.number(), ownLeads: z.number().nullable(), ownLeadSource: z.string() }) });
+export const stateSchema = z.object({ agent:agentSchema.optional(), origins: z.array(z.object({collection:z.string(), id:z.string(), source:z.string(), provenance:source, capturedAt:z.string(), existing:z.boolean()})).optional(), version: z.literal(1), competitors: z.array(competitorSchema), ads: z.array(adSchema), scenarios: z.array(scenarioSchema), observations: z.array(observationSchema), funnelSteps: z.array(funnelSchema), evidenceSources: z.array(evidenceSchema), notes: z.array(noteSchema), tags: z.array(z.string()), settings: z.object({ role: z.string(), retentionDays: z.number(), ownLeads: z.number().nullable(), ownLeadSource: z.string() }) });
 export type ResearchState = z.infer<typeof stateSchema>;
 export type CreativeAsset = { id: string; recordId: string; name: string; url: string; kind: 'image' | 'video' };
 export const today = () => new Date().toISOString().slice(0, 10);

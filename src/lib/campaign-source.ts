@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const categories = [
-  "Cybersecurity",
+  "Cybersecurity", "CEH", "Bug Bounty", "Cybersecurity Bootcamps", "Internship",
   "Ethical hacking",
   "VAPT",
   "SOC analyst",
