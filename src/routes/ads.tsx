@@ -1,3 +1,4 @@
+import { Discovery } from '@/components/intelligence/discovery';
 import { createFileRoute } from '@tanstack/react-router';
 import { AdLibrary } from '@/components/intelligence/ads';
 import { FilterStateProvider } from '@/components/intelligence/common';
@@ -8,5 +9,6 @@ export const Route = createFileRoute('/ads')({ component: AdsRoute, head: () => 
 function AdsRoute() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
+  if (search.view === "discovery") return <Discovery />;
   return <FilterStateProvider value={{ search, setFilters: patch => { void navigate({ search: previous => ({ ...previous, ...patch }) }); } }}><AdLibrary /></FilterStateProvider>;
 }
